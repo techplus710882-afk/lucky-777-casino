@@ -14,7 +14,7 @@ main{max-width:760px;margin:auto;padding:12px}.notice{text-align:center;color:#c
 .stat{background:#071811;border:1px solid #4c654b;border-radius:11px;padding:8px 4px;text-align:center;color:#d7dfd6;font-size:12px}
 .stat b{display:block;color:#ffdc75;font-size:21px}
 button{border:0;border-radius:11px;padding:12px 14px;font-weight:900;font-size:15px;cursor:pointer;background:linear-gradient(110deg,#d28b20,#ffe17a);color:#201707}
-button.dark{background:#293d33;border:1px solid #58695b;color:#fff}button:disabled{opacity:.42;cursor:not-allowed}
+button.dark{background:#293d33;border:1px solid #58695b;color:#fff}a.cricket-link{display:block;text-decoration:none;text-align:center;border:1px solid #8a6d2c;border-radius:11px;padding:12px 10px;margin:8px 0;color:#ffe28b;background:#071811;font-weight:850}a.cricket-link:focus,a.cricket-link:hover{background:#1b4933}button:disabled{opacity:.42;cursor:not-allowed}
 .pill{border:1px solid #9c813a;color:#ffe28b;border-radius:30px;padding:6px 9px;font-size:11px}
 h2{text-align:center;color:#ffda70;margin:7px 0 12px;font-size:25px}
 .sub{text-align:center;color:var(--muted);font-size:12px;line-height:1.45}
@@ -37,47 +37,35 @@ h2{text-align:center;color:#ffda70;margin:7px 0 12px;font-size:25px}
 <header>👑 LUCKY 777 · ACE ROYALE 👑</header>
 <main>
 <div class="notice">ORIGINAL CARD-SLOT DEMO • VIRTUAL COINS ONLY • NO CASH VALUE</div>
-<section id="profile" class="panel">
-<h2>ACE ROYALE</h2><p class="sub">Create an account or sign in. Virtual coins only.</p>
-<input id="name" maxlength="20" autocomplete="username" placeholder="Username">
-<input id="password" type="password" maxlength="60" autocomplete="current-password" placeholder="Password">
-<div class="controls" style="grid-template-columns:1fr 1fr">
-<button id="register">CREATE ACCOUNT</button><button class="dark" id="enter">USER LOGIN</button>
+<section id="live-cricket" class="panel">
+<h2>🏏 LIVE CRICKET</h2>
+<p class="sub">Live scores, fixtures and scorecards from established cricket services. Match availability and update timing depend on the provider.</p>
+<div class="row">
+<a class="cricket-link" style="flex:1" href="https://www.icc-cricket.com/matches" target="_blank" rel="noopener noreferrer">ICC MATCH CENTRE</a>
+<a class="cricket-link" style="flex:1" href="https://www.espncricinfo.com/live-cricket-score" target="_blank" rel="noopener noreferrer">LIVE SCORECARD</a>
 </div>
-<button class="dark" id="adminLogin" style="width:100%;margin-top:8px">ADMIN LOGIN</button>
-<p class="sub">Browser-only prototype: accounts and balances are stored on this device, not online.</p>
-<p class="sub">Demo admin login: <b>admin</b> / <b>admin123</b> (change before any real deployment).</p>
-<div id="authMessage" class="message"></div>
+<h2 style="font-size:19px;margin-top:16px">📺 OFFICIAL LIVE VIDEO</h2>
+<p class="sub">For viewers in Bangladesh, use the rights-holder or licensed platform carrying the particular series. Some matches may require a subscription or may not be available online.</p>
+<a class="cricket-link" href="https://www.tsports.com/">T SPORTS — OFFICIAL WEBSITE</a>
+<a class="cricket-link" href="https://toffeelive.com/">TOFFEE — OFFICIAL STREAMING PLATFORM</a>
+<a class="cricket-link" href="https://www.icc.tv/">ICC.tv — OFFICIAL ICC STREAMING GUIDE</a>
+<p class="sub">Video links open the broadcaster's own service; this site does not rebroadcast or host copyrighted match footage.</p>
 </section>
-<section id="adminPanel" hidden>
-<div class="panel">
-<div class="row"><h2 style="margin:0">ADMIN PANEL</h2><button class="dark" id="adminLogout">LOG OUT</button></div>
-<p class="sub">Manage demo accounts and virtual-coin requests.</p>
-<div class="stats"><div class="stat">USERS<b id="userCount">0</b></div><div class="stat">PENDING<b id="pendingCount">0</b></div><div class="stat">COINS ISSUED<b id="issuedCount">0</b></div></div>
-<h3 style="color:#ffda70">Give virtual coins</h3>
-<input id="grantUser" placeholder="Exact username">
-<input id="grantAmount" type="number" min="1" max="1000000" placeholder="Coin amount">
-<button id="grantButton" style="width:100%">ADD COINS TO USER</button><div id="adminMessage" class="message"></div>
-</div>
-<div class="panel"><h3 style="color:#ffda70">Coin return requests</h3><div id="requestList" class="history">No requests yet.</div></div>
-<div class="panel"><h3 style="color:#ffda70">Registered users</h3><div id="usersList" class="history">No users yet.</div></div>
+<section id="profile" class="panel">
+<h2>ACE ROYALE</h2><p class="sub">Create a local player profile to enter the game.</p>
+<input id="name" maxlength="20" placeholder="Enter nickname">
+<button id="enter" style="width:100%">ENTER DEMO GAME</button>
+<p class="sub">This prototype stores progress only in this browser.</p>
 </section>
 <section id="game" hidden>
 <div class="panel">
-<div class="row"><b id="player">Player</b><div><span class="pill">VIRTUAL DEMO</span> <button class="dark" id="userLogout" style="padding:7px 9px;font-size:11px">LOG OUT</button></div></div>
+<div class="row"><b id="player">Player</b><span class="pill">VIRTUAL DEMO</span></div>
 <div class="stats">
 <div class="stat">BALANCE<b id="balance">1,000</b>coins</div>
 <div class="stat">BET / SPIN<b id="bet">20</b>coins</div>
 <div class="stat">FREE GAMES<b id="free">0</b>remaining</div>
 </div>
 <div class="row"><button class="dark" id="minus">− BET</button><span class="sub">5 REELS · 4 ROWS · 1,024 WAYS</span><button class="dark" id="plus">+ BET</button></div>
-</div>
-<div class="panel">
-<div class="row"><b>VIRTUAL COIN WALLET</b><span class="pill">ADMIN CONTROLLED</span></div>
-<p class="sub">Request virtual coins from the admin, or request to return coins to the admin. No cash value.</p>
-<input id="coinRequestAmount" type="number" min="1" max="1000000" placeholder="Coin amount">
-<div class="controls" style="grid-template-columns:1fr 1fr"><button id="askCoins">REQUEST COINS</button><button class="dark" id="returnCoins">RETURN COINS</button></div>
-<div id="walletMessage" class="message"></div><div id="myRequests" class="history">No requests yet.</div>
 </div>
 <div class="panel">
 <div class="row"><span class="pill">GOLDEN CARD → JOKER WILD</span><span class="pill">3 SCATTERS → 10 FREE GAMES</span></div>
@@ -93,7 +81,7 @@ h2{text-align:center;color:#ffda70;margin:7px 0 12px;font-size:25px}
 <div class="history" id="history">No rounds played yet.</div>
 </div>
 </section>
-<div class="footer">Independent virtual-coin prototype. Not JILI Super Ace. No deposits, cash withdrawals, prizes or real-money value. Demo data is stored locally in this browser only.</div>
+<div class="footer">Independent fan-style prototype using original artwork-free symbols. Not JILI Super Ace. No deposits, withdrawals or prizes.</div>
 </main>
 <script>
 const $=id=>document.getElementById(id);
@@ -120,7 +108,7 @@ function draw(wins=new Set()){
 }
 function currentMult(){let a=freeRoundActive?multFree:multMain;return a[Math.min(combo,a.length-1)]}
 function update(){
- if(nick)persistCoins();
+ if(nick)localStorage.setItem('l777-ace-v5-'+nick.toLowerCase(),JSON.stringify({coins}));
  $('balance').textContent=coins.toLocaleString();$('bet').textContent=bet;$('free').textContent=free;
  $('spin').disabled=spinning||(free===0&&coins<bet);$('minus').disabled=spinning||bet<=10;$('plus').disabled=spinning||bet>=100;
  $('auto').textContent=auto?'AUTO ON':'AUTO OFF';
@@ -183,31 +171,14 @@ async function play(){
  spinning=false;freeRoundActive=false;update();
  if(auto&&!stopAuto&&(free>0||coins>=bet)){await wait(450);play()}else{auto=false;update()}
 }
-const DB='l777-users-v6',REQ='l777-requests-v6',ADMIN='l777-admin-v6';
-function users(){try{return JSON.parse(localStorage.getItem(DB)||'{}')}catch(e){return {}}}
-function saveUsers(x){localStorage.setItem(DB,JSON.stringify(x))}
-function requests(){try{return JSON.parse(localStorage.getItem(REQ)||'[]')}catch(e){return []}}
-function saveRequests(x){localStorage.setItem(REQ,JSON.stringify(x))}
-function authMsg(t){$('authMessage').textContent=t}
-function currentUser(){let u=users()[nick.toLowerCase()];return u||null}
-function persistCoins(){let all=users(),u=all[nick.toLowerCase()];if(u){u.coins=coins;all[nick.toLowerCase()]=u;saveUsers(all)}localStorage.setItem('l777-ace-v5-'+nick.toLowerCase(),JSON.stringify({coins}))}
-function enterGame(n){nick=n;let u=currentUser();coins=u.coins;bet=20;free=0;history=[];combo=0;freeRoundActive=false;$('player').textContent='PLAYER: '+u.username;$('profile').hidden=true;$('adminPanel').hidden=true;$('game').hidden=false;grid=fresh();draw();update();renderMyRequests()}
-$('register').onclick=()=>{let n=$('name').value.trim(),pw=$('password').value;if(!/^[a-zA-Z0-9_]{3,20}$/.test(n)){authMsg('Username: 3–20 letters, numbers or underscore.');return}if(pw.length<6){authMsg('Password must be at least 6 characters.');return}let all=users(),k=n.toLowerCase();if(all[k]){authMsg('Username already exists.');return}all[k]={username:n,password:pw,coins:1000};saveUsers(all);authMsg('Account created with 1,000 demo coins. Please log in.');};
-$('enter').onclick=()=>{let n=$('name').value.trim(),pw=$('password').value,all=users(),u=all[n.toLowerCase()];if(!u||u.password!==pw){authMsg('Incorrect username or password.');return}enterGame(n.toLowerCase())};
-$('adminLogin').onclick=()=>{let n=$('name').value.trim(),pw=$('password').value;if(n==='admin'&&pw==='admin123'){showAdmin()}else authMsg('For this demo, enter admin / admin123. Change this before deployment.')};
-function showAdmin(){$('profile').hidden=true;$('game').hidden=true;$('adminPanel').hidden=false;renderAdmin()}
-$('adminLogout').onclick=()=>{$('adminPanel').hidden=true;$('profile').hidden=false};
-$('userLogout').onclick=()=>{if(spinning)return;auto=false;persistCoins();$('game').hidden=true;$('profile').hidden=false;$('password').value='';authMsg('You have logged out.')};
-function renderMyRequests(){let mine=requests().filter(r=>r.user===nick);$('myRequests').innerHTML=mine.length?mine.slice().reverse().map(r=>'<div>'+r.kind+' · '+r.amount.toLocaleString()+' coins · '+r.status+'</div>').join(''):'No requests yet.'}
-function submitRequest(kind){let amount=Number($('coinRequestAmount').value);if(!Number.isSafeInteger(amount)||amount<1||amount>1000000){$('walletMessage').textContent='Enter a valid amount.';return}if(kind==='RETURN'&&amount>coins){$('walletMessage').textContent='Not enough coins in your balance.';return}let a=requests();a.push({id:Date.now()+'-'+Math.random().toString(36).slice(2,7),user:nick,kind,amount,status:'PENDING',created:new Date().toLocaleString()});saveRequests(a);$('coinRequestAmount').value='';$('walletMessage').textContent='Request sent to admin.';renderMyRequests()}
-$('askCoins').onclick=()=>submitRequest('COIN');$('returnCoins').onclick=()=>submitRequest('RETURN');
-$('grantButton').onclick=()=>{let n=$('grantUser').value.trim().toLowerCase(),amount=Number($('grantAmount').value),all=users();if(!all[n]){$('adminMessage').textContent='User not found.';return}if(!Number.isSafeInteger(amount)||amount<1||amount>1000000){$('adminMessage').textContent='Enter a valid coin amount.';return}all[n].coins+=amount;saveUsers(all);$('adminMessage').textContent='Added '+amount.toLocaleString()+' virtual coins to '+all[n].username+'.';renderAdmin()};
-function decideRequest(id,approve){let a=requests(),r=a.find(x=>x.id===id);if(!r||r.status!=='PENDING')return;if(approve){let all=users(),u=all[r.user];if(!u){r.status='REJECTED — USER MISSING'}else if(r.kind==='COIN'){u.coins+=r.amount;r.status='APPROVED';saveUsers(all)}else if(u.coins<r.amount){r.status='REJECTED — INSUFFICIENT BALANCE'}else{u.coins-=r.amount;r.status='APPROVED';saveUsers(all)}}else r.status='REJECTED';saveRequests(a);renderAdmin()}
-function renderAdmin(){let all=users(),a=requests(),pending=a.filter(r=>r.status==='PENDING').length,issued=Object.values(all).reduce((n,u)=>n+u.coins,0);$('userCount').textContent=Object.keys(all).length;$('pendingCount').textContent=pending;$('issuedCount').textContent=issued.toLocaleString();$('requestList').innerHTML=a.length?a.slice().reverse().map(r=>'<div style="padding:7px 0;border-bottom:1px solid #ffffff22"><b>'+r.user+'</b> · '+r.kind+' · '+r.amount.toLocaleString()+' coins<br>'+r.status+' · '+r.created+(r.status==='PENDING'?' <button data-approve="'+r.id+'" style="padding:6px 8px;font-size:11px">APPROVE</button> <button class="dark" data-reject="'+r.id+'" style="padding:6px 8px;font-size:11px">REJECT</button>':'')+'</div>').join(''):'No requests yet.';$('usersList').innerHTML=Object.values(all).map(u=>'<div>'+u.username+' · '+u.coins.toLocaleString()+' coins</div>').join('')||'No users yet.';$('requestList').querySelectorAll('[data-approve]').forEach(b=>b.onclick=()=>decideRequest(b.dataset.approve,true));$('requestList').querySelectorAll('[data-reject]').forEach(b=>b.onclick=()=>decideRequest(b.dataset.reject,false))}
-
+$('enter').onclick=()=>{
+ let n=$('name').value.trim();if(!n)return;nick=n;
+ try{let saved=JSON.parse(localStorage.getItem('l777-ace-v5-'+n.toLowerCase()));if(saved&&typeof saved.coins==='number')coins=saved.coins}catch(e){}
+ $('player').textContent='PLAYER: '+nick;$('profile').hidden=true;$('game').hidden=false;grid=fresh();draw();update();
+};
 $('spin').onclick=play;$('minus').onclick=()=>{bet=Math.max(10,bet-10);update()};$('plus').onclick=()=>{bet=Math.min(100,bet+10);update()};
 $('auto').onclick=()=>{if(spinning){auto=!auto;stopAuto=!auto}else{auto=!auto;stopAuto=false;if(auto)play();}update()};
 $('stop').onclick=()=>{auto=false;stopAuto=true;update()};
-$('reset').onclick=()=>{if(spinning)return;coins=1000;bet=20;free=0;combo=0;history=[];$('history').textContent='No rounds played yet.';persistCoins();grid=fresh();draw();update();$('message').textContent='Demo balance reset.'};
-window.addEventListener('beforeunload',()=>{if(nick)persistCoins()});
+$('reset').onclick=()=>{if(spinning)return;coins=1000;bet=20;free=0;combo=0;history=[];$('history').textContent='No rounds played yet.';localStorage.setItem('l777-ace-v5-'+nick.toLowerCase(),JSON.stringify({coins}));grid=fresh();draw();update();$('message').textContent='Demo balance reset.'};
+window.addEventListener('beforeunload',()=>{if(nick)localStorage.setItem('l777-ace-v5-'+nick.toLowerCase(),JSON.stringify({coins}))});
 </script></body></html>
