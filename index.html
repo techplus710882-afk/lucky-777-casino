@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lucky 777 Casino</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: radial-gradient(circle, #203c30, #080c10);
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  min-height: 100vh;
+}
+header {
+  padding: 25px;
+  background: #101010;
+  color: gold;
+  font-size: 30px;
+  font-weight: bold;
+  border-bottom: 2px solid gold;
+}
+.container {
+  max-width: 450px;
+  margin: 30px auto;
+  padding: 20px;
+}
+.balance {
+  background: #171717;
+  padding: 20px;
+  border: 1px solid gold;
+  border-radius: 15px;
+  font-size: 24px;
+  color: gold;
+}
+.slots {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin: 30px 0;
+}
+.slot {
+  background: white;
+  color: black;
+  width: 95px;
+  height: 100px;
+  border: 4px solid gold;
+  border-radius: 15px;
+  display: grid;
+  place-items: center;
+  font-size: 45px;
+}
+button {
+  width: 100%;
+  padding: 16px;
+  margin: 8px 0;
+  border: none;
+  border-radius: 12px;
+  font-size: 20px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.spin {
+  background: linear-gradient(90deg, orange, gold);
+  color: black;
+}
+.reset {
+  background: #333;
+  color: white;
+}
+#result {
+  min-height: 30px;
+  color: gold;
+  font-size: 20px;
+}
+footer {
+  color: #aaa;
+  font-size: 13px;
+  padding: 20px;
+}
+</style>
+</head>
+<body>
+
+<header>👑 LUCKY 777 👑</header>
+
+<div class="container">
+
+<h2>🎰 Demo Casino</h2>
+
+<div class="balance">
+  🪙 Balance: <span id="balance">1000</span>
+</div>
+
+<div class="slots">
+  <div class="slot" id="s1">7️⃣</div>
+  <div class="slot" id="s2">7️⃣</div>
+  <div class="slot" id="s3">7️⃣</div>
+</div>
+
+<button class="spin" onclick="spin()">
+  🎰 SPIN — 50 Coins
+</button>
+
+<p id="result" aria-live="polite">Ready to play!</p>
+
+<button class="reset" onclick="resetGame()">
+  Reset Balance
+</button>
+
+</div>
+
+<footer>
+  Lucky 777 Casino © 2026<br>
+  Entertainment Only • Virtual Coins<br>
+  No Real Money • No Cash Withdrawals
+</footer>
+
+<script>
+let balance = 1000;
+
+const symbols = ["7️⃣", "🍒", "💎", "🍋", "⭐"];
+
+function spin() {
+  if (balance < 50) {
+    document.getElementById("result").textContent =
+      "Not enough coins. Reset to play again.";
+    return;
+  }
+
+  balance -= 50;
+
+  let a = symbols[Math.floor(Math.random() * symbols.length)];
+  let b = symbols[Math.floor(Math.random() * symbols.length)];
+  let c = symbols[Math.floor(Math.random() * symbols.length)];
+
+  document.getElementById("s1").textContent = a;
+  document.getElementById("s2").textContent = b;
+  document.getElementById("s3").textContent = c;
+
+  let message = "Try Again!";
+
+  if (a === b && b === c) {
+    balance += 500;
+    message = "🎉 JACKPOT! +500 Coins";
+  } else if (a === b || b === c || a === c) {
+    balance += 100;
+    message = "⭐ Match! +100 Coins";
+  }
+
+  document.getElementById("balance").textContent = balance;
+  document.getElementById("result").textContent = message;
+}
+
+function resetGame() {
+  balance = 1000;
+  document.getElementById("balance").textContent = balance;
+  document.getElementById("result").textContent = "Balance Reset!";
+}
+</script>
+
+</body>
+</html>
