@@ -1,219 +1,126 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080f0d">
-<title>Lucky 777 Pro — Virtual Arcade</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lucky 777 – Virtual Arcade Demo</title>
 <style>
-:root{--bg:#061b16;--panel:#121a17;--panel2:#1d2923;--gold:#ffd21a;--orange:#ff9d00;--muted:#bac5bf;--line:#746326;--green:#2ac18a;--red:#e36b70}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#18392e 0,#071b16 55%,#05130f 100%);color:#f6f8f6;font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-header{position:sticky;top:0;z-index:10;background:#090d0cf5;border-bottom:2px solid var(--gold);text-align:center;padding:15px 10px;box-shadow:0 8px 24px #0005}
-.brand{font-size:clamp(27px,6vw,39px);font-weight:950;color:var(--gold);letter-spacing:.5px}
-main{width:min(100% - 22px,780px);margin:16px auto 38px}.notice{text-align:center;color:var(--muted);font-size:12px;letter-spacing:.5px;margin:5px 0 13px}
-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:12px 0}
-button{border:0;border-radius:13px;padding:13px 12px;background:linear-gradient(110deg,var(--orange),var(--gold));color:#191307;font:750 15px system-ui;cursor:pointer;box-shadow:0 5px 14px #0003}
-button:active{transform:scale(.985)}button:disabled{opacity:.45;cursor:not-allowed}
-nav button{min-height:50px;padding:10px 5px;font-size:14px}nav button.active{outline:2px solid #fff9;outline-offset:2px}
-.panel{background:linear-gradient(145deg,#171e1a,#101714);border:1px solid var(--line);border-radius:21px;padding:20px;margin:13px 0;box-shadow:0 12px 30px #0003}
-.center{text-align:center}h2{color:var(--gold);font-size:clamp(22px,5vw,29px);margin:0 0 12px}h3{margin:0 0 10px}.muted{color:var(--muted)}
-input{width:100%;padding:14px 15px;border-radius:12px;border:1px solid #4a5650;background:#242d28;color:#fff;font:inherit;margin:8px 0 12px}
-.wide{width:100%}.secondary{background:#27352e;color:#f3f6f4;border:1px solid #526158;box-shadow:none}.danger{background:#51292b;color:#ffe7e7;border:1px solid #9c4d50;box-shadow:none}
-.row{display:flex;gap:9px;flex-wrap:wrap}.row>*{flex:1;min-width:130px}
-.profile{padding:21px 15px}.welcome{font-size:19px}.balance{font-size:clamp(29px,7vw,39px);font-weight:950;color:var(--gold);margin:7px 0 17px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:17px}.stat{background:#202b25;border:1px solid #3b4a40;border-radius:14px;padding:11px 5px}.stat b{display:block;color:var(--gold);font-size:22px}.stat span{font-size:12px;color:var(--muted)}
-.game-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:14px 0}.game-tabs button{background:#28362f;color:#fff;border:1px solid #4a5a50;box-shadow:none}.game-tabs button.active{background:linear-gradient(110deg,var(--orange),var(--gold));color:#1b1405;border:0}
-.reels{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:22px 0}.reel{display:grid;place-items:center;min-height:105px;background:linear-gradient(145deg,#fff,#e8eee9);border:5px solid var(--gold);border-radius:18px;color:#111;font-size:clamp(40px,10vw,58px);box-shadow:inset 0 0 0 2px #e6a900}
-.reel.spin{animation:shake .12s infinite alternate}@keyframes shake{from{transform:translateY(-3px)}to{transform:translateY(3px)}}
-.message{min-height:30px;color:var(--gold);font-weight:750;margin:12px 0}.rule{font-size:12px;color:var(--muted);margin:12px 0 0}
-.dice{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:22px auto;max-width:300px}.die{background:#f7f7f3;color:#172019;border:5px solid var(--gold);border-radius:20px;min-height:110px;display:grid;place-items:center;font-size:54px}
-.coin{width:142px;height:142px;border-radius:50%;border:7px solid #fff0a1;background:radial-gradient(circle at 35% 30%,#fff17b,#f6ae00 65%,#b86b00);color:#503000;display:grid;place-items:center;font-size:57px;font-weight:950;margin:23px auto;box-shadow:0 8px 24px #0005,inset 0 0 0 5px #e49b00}
-.coin.flip{animation:turn .18s linear infinite}@keyframes turn{0%{transform:rotateY(0)}50%{transform:rotateY(90deg)}100%{transform:rotateY(180deg)}}
-.history{list-style:none;padding:0;margin:0}.history li{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 2px;border-bottom:1px solid #35433b}.history li:last-child{border:0}.pill{font-size:12px;background:#244638;color:#c5f5dd;border-radius:30px;padding:4px 10px}
-.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.metric{background:#202b25;border:1px solid #39483f;border-radius:14px;padding:14px}.metric b{display:block;color:var(--gold);font-size:25px}
-.barrow{display:grid;grid-template-columns:85px 1fr 34px;gap:8px;align-items:center;margin:11px 0;font-size:13px}.bar{height:10px;border-radius:10px;background:#2a352f;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--orange),var(--gold));border-radius:10px}
-.empty{text-align:center;color:var(--muted);padding:18px}.hidden{display:none!important}footer{text-align:center;color:#91a098;font-size:12px;padding:16px}
-@media(max-width:430px){main{width:calc(100% - 16px);margin-top:12px}.panel{padding:17px 13px}nav{gap:5px}nav button{font-size:12px;padding:9px 2px}.reel{min-height:88px}.stats{gap:5px}.stat b{font-size:19px}.stat span{font-size:11px}}
+:root{--gold:#ffd400;--orange:#ff9d00;--bg:#031c17;--panel:#101b18;--muted:#b8c5c0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#123a30,#031b16 65%);color:#fff;font:16px system-ui,-apple-system,sans-serif;min-height:100vh}
+header{position:sticky;top:0;z-index:2;text-align:center;padding:18px 10px;background:#080d0d;border-bottom:3px solid var(--gold);color:var(--gold);font-size:clamp(25px,6vw,36px);font-weight:900}
+main{max-width:680px;margin:auto;padding:14px}.notice{text-align:center;color:var(--muted);font-size:12px;letter-spacing:1px;margin:8px 0 16px}
+.panel{background:rgba(19,29,25,.96);border:1px solid #786b27;border-radius:22px;padding:18px;margin:14px 0;text-align:center;box-shadow:0 10px 28px #0004}
+h2{color:var(--gold);margin:8px 0 14px}.sub{color:var(--muted);font-size:14px}
+input{width:100%;padding:16px;border-radius:14px;border:1px solid #52635c;background:#1c2b25;color:#fff;font-size:17px;margin:10px 0}
+button{border:0;border-radius:14px;padding:14px 16px;font-size:16px;font-weight:800;background:linear-gradient(100deg,var(--orange),var(--gold));color:#17120a;cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}.wide{width:100%;margin:7px 0}.secondary{background:#303536;color:#fff}.tabs{display:flex;gap:8px;flex-wrap:wrap}.tabs button{flex:1;min-width:95px}.balance{font-size:24px;color:var(--gold);border:1px solid #b89a26;border-radius:15px;padding:14px;margin:12px 0}
+.game-tabs{display:flex;gap:8px;margin:12px 0}.game-tabs button{flex:1}.game-tabs .active{outline:3px solid #fff7}
+.reels{display:flex;gap:9px;justify-content:center;margin:20px 0}.reel{display:grid;place-items:center;background:#fff;color:#123;border:5px solid var(--gold);border-radius:18px;min-width:0;flex:1;height:112px;font-size:clamp(40px,12vw,64px);box-shadow:inset 0 0 0 3px #e9e9e9}
+.status{min-height:34px;color:var(--gold);font-size:20px;font-weight:700;margin:12px 0}
+ul{padding-left:22px;text-align:left}li{margin:8px 0;color:#e7ece9;overflow-wrap:anywhere}
+[hidden]{display:none!important}.footer{text-align:center;color:#8fa49c;font-size:12px;padding:18px 0 30px}
 </style>
 </head>
 <body>
-<header><div class="brand">👑 LUCKY 777 👑</div></header>
+<header>👑 LUCKY 777 👑</header>
 <main>
 <div class="notice">VIRTUAL ARCADE DEMO • NO REAL MONEY • NO CASH VALUE</div>
-
-<section class="panel center" id="profilePanel">
-<h2>Welcome to Lucky 777</h2>
-<p class="muted">Create or open a local demo profile.</p>
-<input id="nameInput" maxlength="30" autocomplete="nickname" placeholder="Enter a nickname">
-<button class="wide" id="joinBtn">Create / Open Demo Profile</button>
-<p class="rule">Profiles and virtual coins stay in this browser on this device. No deposits, withdrawals or cash prizes.</p>
+<section id="profile" class="panel">
+<h2>Welcome to Lucky 777</h2><p class="sub">Create or open a local demo profile.</p>
+<input id="nickname" maxlength="24" autocomplete="off" placeholder="Enter a nickname">
+<button id="join" class="wide">Create / Open Demo Profile</button>
+<p class="sub">Profile and virtual coins stay in this browser on this device. No deposits, withdrawals or cash prizes.</p>
 </section>
-
-<div id="app" class="hidden">
-<nav>
-<button data-page="games" class="active">🎮 Games</button>
-<button data-page="history">📜 History</button>
-<button data-page="admin">📊 Admin</button>
-<button data-page="profile">👤 Profile</button>
-</nav>
-
-<section class="panel center profile">
-<div class="welcome" id="welcome">Welcome</div>
-<div class="balance" id="balance">🪙 1,000</div>
-<div class="row">
-<button id="bonusBtn">🎁 Daily Bonus +100</button>
-<button id="switchBtn" class="secondary">Switch Profile</button>
+<div id="app" hidden>
+<div class="panel">
+<div id="welcome"></div><div class="balance" id="balance">🪙 Balance: 1000</div>
+<div class="tabs"><button id="daily">🎁 Daily Bonus +100</button><button id="switch" class="secondary">Switch Profile</button></div>
 </div>
-<div class="stats">
-<div class="stat"><b id="totalSpins">0</b><span>Plays</span></div>
-<div class="stat"><b id="totalWins">0</b><span>Wins</span></div>
-<div class="stat"><b id="bestWin">0</b><span>Best Win</span></div>
+<div class="panel">
+<div class="game-tabs"><button id="luckyTab" class="active">🎰 Lucky 777</button><button id="aceTab">🂡 Ace Adventure</button></div>
+<div id="luckyGame">
+<h2>Lucky 777 Slot</h2><p class="sub">Three matching symbols win the top demo prize.</p>
+<div class="reels" id="luckyReels"><div class="reel">7️⃣</div><div class="reel">7️⃣</div><div class="reel">7️⃣</div></div>
+<button id="luckySpin" class="wide">SPIN — 50 Coins</button>
 </div>
-</section>
-
-<section class="panel" id="gamesPage">
-<h2 class="center">🎮 Virtual Game Arcade</h2>
-<div class="game-tabs">
-<button data-game="slot" class="active">🎰 Slot</button>
-<button data-game="dice">🎲 Dice</button>
-<button data-game="coin">🪙 Coin Flip</button>
+<div id="aceGame" hidden>
+<h2>🂡 Ace Adventure</h2><p class="sub">An original card-and-fruit themed slot mini-game.</p>
+<div class="reels" id="aceReels"><div class="reel">🂡</div><div class="reel">💎</div><div class="reel">🍒</div></div>
+<button id="aceSpin" class="wide">PLAY ACE — 30 Coins</button>
 </div>
-
-<div id="slotGame" class="center">
-<h2>🎰 Lucky Slot</h2><p class="muted">Match symbols to win virtual coins.</p>
-<div class="reels"><div class="reel">7️⃣</div><div class="reel">7️⃣</div><div class="reel">7️⃣</div></div>
-<button id="spinBtn" class="wide">SPIN — 50 VIRTUAL COINS</button>
-<div class="message" id="slotMsg" aria-live="polite">Ready to play!</div>
-<p class="rule">Three matching: +500 • Two matching: +100 • No match: 0. Spin cost: 50 coins.</p>
+<div class="status" id="message" aria-live="polite">Ready to play!</div>
+<p class="sub" id="rules">Lucky 777: 3 matching = +500 coins; 2 matching = +100 coins. Payouts are virtual demo points.</p>
 </div>
-
-<div id="diceGame" class="center hidden">
-<h2>🎲 Dice Challenge</h2><p class="muted">Roll two dice. A total of 8 or more earns a virtual reward.</p>
-<div class="dice"><div class="die" id="die1">⚀</div><div class="die" id="die2">⚀</div></div>
-<button id="diceBtn" class="wide">ROLL DICE — 20 VIRTUAL COINS</button>
-<div class="message" id="diceMsg" aria-live="polite">Ready to roll!</div>
-<p class="rule">Total 8–12: +50 coins • Total 2–7: no reward. Roll cost: 20 coins.</p>
+<div class="panel">
+<div class="tabs"><button id="historyTab">📜 Game History</button><button id="adminTab" class="secondary">📊 Demo Dashboard</button></div>
+<div id="history" hidden><h2>Game History</h2><ul id="logs"></ul></div>
+<div id="dashboard" hidden><h2>Demo Dashboard</h2><p id="stats"></p><p class="sub">Local-only demo statistics. Not a secure admin system.</p><button id="reset" class="secondary wide">Reset Virtual Balance</button></div>
 </div>
-
-<div id="coinGame" class="center hidden">
-<h2>🪙 Coin Flip</h2><p class="muted">Choose heads or tails before flipping.</p>
-<div class="coin" id="coinFace">?</div>
-<div class="row">
-<button class="secondary" data-choice="Heads">Heads</button>
-<button class="secondary" data-choice="Tails">Tails</button>
 </div>
-<button id="flipBtn" class="wide" style="margin-top:12px">FLIP — 10 VIRTUAL COINS</button>
-<div class="message" id="coinMsg" aria-live="polite">Choose Heads or Tails.</div>
-<p class="rule">Correct choice: +20 coins • Incorrect choice: no reward. Flip cost: 10 coins.</p>
-</div>
-</section>
-
-<section class="panel hidden" id="historyPage">
-<h2 class="center">📜 All Game History</h2>
-<div class="row" style="margin-bottom:12px"><button id="clearHistory" class="secondary">Clear History</button></div>
-<ul class="history" id="historyList"></ul><div class="empty hidden" id="historyEmpty">No games played yet.</div>
-</section>
-
-<section class="panel hidden" id="adminPage">
-<h2 class="center">📊 Demo Admin Statistics</h2>
-<p class="muted center">Statistics for this local profile only.</p>
-<div class="grid2">
-<div class="metric"><b id="aBalance">1,000</b><span class="muted">Virtual Balance</span></div>
-<div class="metric"><b id="aPlays">0</b><span class="muted">Total Plays</span></div>
-<div class="metric"><b id="aWins">0</b><span class="muted">Total Wins</span></div>
-<div class="metric"><b id="aNet">0</b><span class="muted">Net Virtual Coins</span></div>
-</div>
-<h3 style="margin-top:20px">Games Played</h3>
-<div class="barrow"><span>Slot</span><div class="bar"><i id="slotBar" style="width:0%"></i></div><b id="slotCount">0</b></div>
-<div class="barrow"><span>Dice</span><div class="bar"><i id="diceBar" style="width:0%"></i></div><b id="diceCount">0</b></div>
-<div class="barrow"><span>Coin Flip</span><div class="bar"><i id="coinBar" style="width:0%"></i></div><b id="coinCount">0</b></div>
-<p class="rule">This is a local demo dashboard, not a secure admin system. It cannot access other users or devices.</p>
-</section>
-
-<section class="panel hidden" id="profilePage">
-<h2 class="center">👤 Profile Settings</h2>
-<div class="metric"><span class="muted">Current Profile</span><b id="profileName">—</b></div>
-<div class="metric" style="margin-top:10px"><span class="muted">Profile Created</span><b id="createdAt" style="font-size:16px">—</b></div>
-<div class="row" style="margin-top:14px"><button id="profileSwitch" class="secondary">Switch Profile</button><button id="resetBtn" class="danger">Reset This Profile</button></div>
-<p class="rule">Reset clears this profile's virtual balance, statistics and history on this device.</p>
-</section>
-</div>
+<div class="footer">Lucky 777 Virtual Arcade Demo • Entertainment testing only • No monetary value</div>
 </main>
-<footer>Lucky 777 Virtual Arcade Demo • For entertainment testing only • No monetary value</footer>
-
 <script>
 const $=id=>document.getElementById(id);
-const symbols=['💎','🍋','🍒','⭐','7️⃣','🍇'];
-const diceFaces=['⚀','⚁','⚂','⚃','⚄','⚅'];
-const reels=[...document.querySelectorAll('.reel')];
-let state=null,key='',busy=false,coinChoice='';
-
-function fresh(name){return{name,balance:1000,plays:0,wins:0,bestWin:0,net:0,logs:[],bonusDay:'',createdAt:new Date().toLocaleString()}}
-function fmt(n){return Number(n).toLocaleString()}
-function persist(){localStorage.setItem(key,JSON.stringify(state));render()}
-function log(game,result,net){state.logs.unshift({game,result,net,date:new Date().toLocaleString()});state.logs=state.logs.slice(0,150)}
-function playStart(cost){
- if(!state||busy)return false;
- if(state.balance<cost){return false}
- state.balance-=cost;state.net-=cost;state.plays++;return true
-}
-function reward(amount){state.balance+=amount;state.net+=amount;if(amount>0){state.wins++;state.bestWin=Math.max(state.bestWin,amount)}}
+let storeKey='',state=null,busy=false,mode='lucky';
+const luckySymbols=['💎','🍋','🍒','⭐','7️⃣','🍇'];
+const aceSymbols=['🂡','💎','🍒','🍋','⭐','🔔'];
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function save(){localStorage.setItem(storeKey,JSON.stringify(state));render()}
+function addLog(s){state.logs.unshift(new Date().toLocaleString()+' — '+s);state.logs=state.logs.slice(0,40)}
 function render(){
- if(!state)return;
+ $('balance').textContent='🪙 Balance: '+state.balance+' Coins';
  $('welcome').textContent='Welcome, '+state.name;
- $('balance').textContent='🪙 Balance: '+fmt(state.balance);
- $('totalSpins').textContent=state.plays;$('totalWins').textContent=state.wins;$('bestWin').textContent=fmt(state.bestWin);
- $('bonusBtn').disabled=busy||state.bonusDay===new Date().toDateString();
- $('bonusBtn').textContent=state.bonusDay===new Date().toDateString()?'✓ Bonus Collected Today':'🎁 Daily Bonus +100';
- $('spinBtn').disabled=busy||state.balance<50;$('diceBtn').disabled=busy||state.balance<20;$('flipBtn').disabled=busy||state.balance<10;
- $('aBalance').textContent=fmt(state.balance);$('aPlays').textContent=state.plays;$('aWins').textContent=state.wins;$('aNet').textContent=(state.net>0?'+':'')+fmt(state.net);
- const counts={slot:0,dice:0,coin:0};state.logs.forEach(x=>{if(counts[x.game]!==undefined)counts[x.game]++});
- const max=Math.max(1,...Object.values(counts));
- [['slot',counts.slot],['dice',counts.dice],['coin',counts.coin]].forEach(([k,v])=>{$(k+'Count').textContent=v;$(k+'Bar').style.width=(v/max*100)+'%'});
- $('profileName').textContent=state.name;$('createdAt').textContent=state.createdAt||'—';
- $('historyList').replaceChildren();$('historyEmpty').classList.toggle('hidden',state.logs.length>0);
- state.logs.forEach(x=>{const li=document.createElement('li'),left=document.createElement('span'),right=document.createElement('span');left.textContent=x.game.toUpperCase()+' · '+x.result+' · '+x.date;right.textContent=(x.net>0?'+':'')+x.net+' coins';right.className='pill';li.append(left,right);$('historyList').append(li)});
+ $('logs').replaceChildren();
+ state.logs.forEach(s=>{const li=document.createElement('li');li.textContent=s;$('logs').append(li)});
+ $('stats').textContent='Player: '+state.name+' | Total plays: '+state.plays+' | Current virtual balance: '+state.balance+' coins';
+ $('daily').disabled=busy||state.bonusDay===new Date().toDateString();
+ $('luckySpin').disabled=busy||state.balance<50;$('aceSpin').disabled=busy||state.balance<30;
+ $('reset').disabled=busy;$('switch').disabled=busy;
 }
-function showPage(p){['games','history','admin','profile'].forEach(x=>$(x+'Page').classList.toggle('hidden',x!==p));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===p))}
-function showGame(g){['slot','dice','coin'].forEach(x=>$(x+'Game').classList.toggle('hidden',x!==g));document.querySelectorAll('[data-game]').forEach(b=>b.classList.toggle('active',b.dataset.game===g))}
-$('joinBtn').onclick=()=>{
- const name=$('nameInput').value.trim();if(!name){$('nameInput').focus();return}
- key='lucky777-v2-'+name.toLowerCase();
- try{state=JSON.parse(localStorage.getItem(key))}catch(e){state=null}
- // Import profiles created by the previous Lucky 777 demo version when no V2 profile exists.
- if(!state){
-   let old=null;
-   try{old=JSON.parse(localStorage.getItem('lucky777-demo-'+name.toLowerCase()))}catch(e){old=null}
-   if(old&&typeof old.balance==='number'&&Array.isArray(old.logs)){
-     state={name,balance:old.balance,plays:Number(old.spins)||0,wins:Number(old.wins)||0,bestWin:Number(old.bestWin)||0,net:Number(old.net)||0,bonusDay:old.bonusDay||'',createdAt:old.createdAt||new Date().toLocaleString(),logs:old.logs.map(x=>({game:String(x.result||'').toLowerCase().includes('daily bonus')?'bonus':'slot',result:x.result||'Previous demo result',net:Number(x.net)||0,date:x.date||''}))};
+function setMode(m){
+ mode=m;$('luckyGame').hidden=m!=='lucky';$('aceGame').hidden=m!=='ace';
+ $('luckyTab').classList.toggle('active',m==='lucky');$('aceTab').classList.toggle('active',m==='ace');
+ $('rules').textContent=m==='lucky'?'Lucky 777: 3 matching = +500 coins; 2 matching = +100 coins.':'Ace Adventure: 3 Aces = +600 coins; 3 matching symbols = +250 coins; 2 matching = +60 coins.';
+ $('message').textContent='Ready to play!';
+}
+$('join').onclick=()=>{
+ const name=$('nickname').value.trim();if(!name){$('nickname').focus();return}
+ storeKey='lucky777-demo-'+name.toLowerCase();
+ try{state=JSON.parse(localStorage.getItem(storeKey))}catch(e){state=null}
+ if(!state||typeof state.balance!=='number')state={name,balance:1000,plays:0,logs:[],bonusDay:''};
+ state.name=name;$('profile').hidden=true;$('app').hidden=false;setMode('lucky');render();
+};
+$('switch').onclick=()=>{if(busy)return;$('app').hidden=true;$('profile').hidden=false;$('nickname').value=''};
+$('daily').onclick=()=>{if(busy||state.bonusDay===new Date().toDateString())return;state.bonusDay=new Date().toDateString();state.balance+=100;addLog('Daily bonus +100');save();$('message').textContent='Daily bonus added: +100 coins!'};
+$('luckyTab').onclick=()=>setMode('lucky');$('aceTab').onclick=()=>setMode('ace');
+$('historyTab').onclick=()=>{$('history').hidden=!$('history').hidden;$('dashboard').hidden=true};
+$('adminTab').onclick=()=>{$('dashboard').hidden=!$('dashboard').hidden;$('history').hidden=true;render()};
+$('reset').onclick=()=>{if(busy)return;state.balance=1000;addLog('Virtual balance reset to 1000');save();$('message').textContent='Virtual balance reset.'};
+function spin(which){
+ if(busy)return;
+ const cost=which==='lucky'?50:30;if(state.balance<cost)return;
+ busy=true;state.balance-=cost;state.plays++;render();$('message').textContent='Spinning…';
+ const nodes=[...document.querySelectorAll(which==='lucky'?'#luckyReels .reel':'#aceReels .reel')];
+ const symbols=which==='lucky'?luckySymbols:aceSymbols;let ticks=0;
+ const timer=setInterval(()=>{
+   nodes.forEach(n=>n.textContent=pick(symbols));
+   ticks++;
+   if(ticks>=14){
+    clearInterval(timer);
+    const result=nodes.map(n=>n.textContent);let payout=0;
+    if(which==='lucky'){
+      const unique=new Set(result).size;payout=unique===1?500:unique===2?100:0;
+    }else{
+      const aces=result.filter(x=>x==='🂡').length;
+      const unique=new Set(result).size;
+      payout=aces===3?600:(unique===1?250:(unique===2?60:0));
+    }
+    state.balance+=payout;
+    addLog((which==='lucky'?'Lucky 777':'Ace Adventure')+': '+result.join(' ')+' | Cost '+cost+' | Prize '+payout);
+    busy=false;save();
+    $('message').textContent=payout?'🎉 Match! +'+payout+' Coins':'No match — try again!';
    }
- }
- if(!state||typeof state.balance!=='number'||!Array.isArray(state.logs))state=fresh(name);
- state.name=name;$('profilePanel').classList.add('hidden');$('app').classList.remove('hidden');showPage('games');showGame('slot');persist()
-};
-function switchProfile(){if(busy)return;$('app').classList.add('hidden');$('profilePanel').classList.remove('hidden');$('nameInput').value='';state=null;key=''}
-$('switchBtn').onclick=switchProfile;$('profileSwitch').onclick=switchProfile;
-document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
-document.querySelectorAll('[data-game]').forEach(b=>b.onclick=()=>showGame(b.dataset.game));
-$('bonusBtn').onclick=()=>{if(!state||busy||state.bonusDay===new Date().toDateString())return;state.bonusDay=new Date().toDateString();reward(100);log('bonus','Daily bonus',100);persist()};
-$('spinBtn').onclick=()=>{
- if(!playStart(50)){if(state&&state.balance<50)$('slotMsg').textContent='Not enough virtual coins.';return}
- busy=true;render();$('slotMsg').textContent='Spinning…';reels.forEach(x=>x.classList.add('spin'));
- let n=0;const timer=setInterval(()=>{reels.forEach(x=>x.textContent=symbols[Math.floor(Math.random()*symbols.length)]);if(++n>=14){clearInterval(timer);const r=reels.map(x=>x.textContent),c={};r.forEach(x=>c[x]=(c[x]||0)+1);const m=Math.max(...Object.values(c)),prize=m===3?500:m===2?100:0;reward(prize);log('slot',r.join(' '),prize-50);$('slotMsg').textContent=prize?'🎉 Match! +'+prize+' virtual coins':'No match — try again!';reels.forEach(x=>x.classList.remove('spin'));busy=false;persist()}},90)
-};
-$('diceBtn').onclick=()=>{
- if(!playStart(20)){if(state&&state.balance<20)$('diceMsg').textContent='Not enough virtual coins.';return}
- busy=true;render();$('diceMsg').textContent='Rolling…';let n=0;
- const timer=setInterval(()=>{$('die1').textContent=diceFaces[Math.floor(Math.random()*6)];$('die2').textContent=diceFaces[Math.floor(Math.random()*6)];if(++n>=10){clearInterval(timer);const a=1+Math.floor(Math.random()*6),b=1+Math.floor(Math.random()*6),sum=a+b;$('die1').textContent=diceFaces[a-1];$('die2').textContent=diceFaces[b-1];const prize=sum>=8?50:0;reward(prize);log('dice','Rolled '+a+' + '+b+' = '+sum,prize-20);$('diceMsg').textContent=prize?'🎉 You rolled '+sum+'! +50 coins':'You rolled '+sum+'. No reward this time.';busy=false;persist()}},90)
-};
-document.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>{coinChoice=b.dataset.choice;document.querySelectorAll('[data-choice]').forEach(x=>x.classList.toggle('active',x===b));$('coinMsg').textContent='Selected: '+coinChoice});
-$('flipBtn').onclick=()=>{
- if(!coinChoice){$('coinMsg').textContent='Please choose Heads or Tails first.';return}
- if(!playStart(10)){if(state&&state.balance<10)$('coinMsg').textContent='Not enough virtual coins.';return}
- busy=true;render();$('coinFace').classList.add('flip');$('coinMsg').textContent='Flipping…';setTimeout(()=>{const result=Math.random()<.5?'Heads':'Tails';$('coinFace').classList.remove('flip');$('coinFace').textContent=result==='Heads'?'H':'T';const prize=result===coinChoice?20:0;reward(prize);log('coin','Chose '+coinChoice+', got '+result,prize-10);$('coinMsg').textContent=prize?'🎉 Correct! +20 virtual coins':'It was '+result+'. Better luck next time.';busy=false;persist()},1100)
-};
-$('clearHistory').onclick=()=>{if(!state)return;state.logs=[];persist()};
-$('resetBtn').onclick=()=>{if(!state||busy)return;const name=state.name;state=fresh(name);persist();showPage('games');showGame('slot')};
+ },75);
+}
+$('luckySpin').onclick=()=>spin('lucky');$('aceSpin').onclick=()=>spin('ace');
 </script>
-</body>
-</html>
+</body></html>
