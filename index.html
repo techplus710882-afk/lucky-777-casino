@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#06140f"><title>Lucky 777 — Ace Royale V5 Demo</title>
+<meta name="theme-color" content="#06140f"><title>LUCKY 777 | Free Demo Gaming Portal</title>
 <style>
 :root{--gold:#f6ce58;--gold2:#b77b1e;--green:#09251b;--panel:#102b20;--edge:#a67d2d;--cream:#f7f4e9;--muted:#c2c9be}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#164a32,#061a12 58%,#030c09);color:#fff;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
@@ -36,11 +36,46 @@ h2{text-align:center;color:#ffda70;margin:7px 0 12px;font-size:25px}
 .cricket-link:focus{outline:3px solid #fff;outline-offset:2px}
 #cricket-live h3{margin:18px 0 8px}
 
+
+/* LUCKY 777 portal layer */
+.portal-nav{display:flex;gap:7px;overflow-x:auto;padding:9px 2px;position:sticky;top:64px;z-index:3;background:#07130ff2;backdrop-filter:blur(8px);scrollbar-width:none}
+.portal-nav a{white-space:nowrap;text-decoration:none;color:#ffe28b;border:1px solid #82652b;border-radius:24px;padding:8px 12px;font-size:12px;font-weight:800}
+.hero{background:radial-gradient(circle at 85% 20%,#38633b 0,#143e2b 34%,#081b13 78%);border:1px solid #b18a3c;border-radius:20px;padding:20px 16px;margin:12px 0;text-align:left;box-shadow:0 12px 28px #0007}
+.hero h1{font-size:clamp(27px,7vw,42px);line-height:1.08;color:#ffdc76;margin:3px 0 9px}.hero p{color:#d6e0d4;line-height:1.5;margin:0 0 14px}.hero-actions{display:flex;gap:8px;flex-wrap:wrap}
+.section-title{color:#ffdc76;font-size:20px;margin:8px 0 12px}.tile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.portal-tile{background:linear-gradient(145deg,#173d2b,#0b2117);border:1px solid #80632d;border-radius:15px;padding:14px;min-height:118px;text-decoration:none;color:#fff;display:flex;flex-direction:column;justify-content:space-between;gap:7px}
+.portal-tile .emoji{font-size:27px}.portal-tile b{color:#ffdc76;font-size:15px}.portal-tile small{color:#bdcbbf;line-height:1.35}
+.portal-statline{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.mini-stat{background:#06150f;border:1px solid #52694f;border-radius:12px;padding:10px 5px;text-align:center;color:#cbd8cb;font-size:11px}.mini-stat strong{display:block;color:#ffdc76;font-size:20px}
+.game-box{background:#071811;border:1px solid #52694f;border-radius:14px;padding:12px;margin-top:10px}.memory-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.memory-card{min-height:58px;padding:7px;background:#294638;color:#ffe28b;border:1px solid #9b7b37;font-size:24px}.memory-card.revealed{background:#f1dfa2;color:#173021}.memory-card.matched{background:#1d6847;color:#fff;opacity:.75}
+.quiz-options{display:grid;grid-template-columns:1fr 1fr;gap:8px}.quiz-options button{min-height:48px}.leader-row{display:flex;justify-content:space-between;padding:9px 2px;border-bottom:1px solid #ffffff1c;color:#e6eadf}.leader-row b{color:#ffdc76}
+@media(min-width:600px){.tile-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{padding:26px}.portal-nav{justify-content:center}}
+
 </style></head>
 <body>
 <header>👑 LUCKY 777 · ACE ROYALE 👑</header>
 <main>
-<div class="notice">ORIGINAL CARD-SLOT DEMO • VIRTUAL COINS ONLY • NO CASH VALUE</div>
+<nav class="portal-nav" aria-label="Main navigation">
+<a href="#portal-home">HOME</a><a href="#games-lobby">GAMES</a><a href="#cricket-live">LIVE CRICKET</a><a href="#prediction">PREDICTION</a><a href="#mini-games">ARCADE</a><a href="#leaderboard">LEADERBOARD</a><a href="#profile">ACCOUNT</a>
+</nav>
+<section class="hero" id="portal-home">
+  <div class="pill">WELCOME TO THE FREE DEMO ARENA</div>
+  <h1>PLAY FOR FUN.<br>PLAY LIKE A CHAMPION.</h1>
+  <p>Explore original mini-games, cricket updates and friendly score challenges in one mobile-friendly destination.</p>
+  <div class="hero-actions"><a class="cricket-link" href="#games-lobby">🎮 EXPLORE GAMES</a><a class="cricket-link" href="#cricket-live">🏏 CRICKET CENTRE</a></div>
+  <p class="sub" style="text-align:left;margin-top:12px">Free entertainment only · No deposits · No wagering · No cash prizes or withdrawals.</p>
+</section>
+<section class="panel" id="games-lobby">
+  <h2>🎮 GAMES LOBBY</h2><p class="sub">Choose a free game or challenge. Game scores are for entertainment only.</p>
+  <div class="tile-grid">
+    <a class="portal-tile" href="#game"><span class="emoji">🃏</span><b>ACE ROYALE</b><small>Original card-slot style free-play demo. No coins are staked.</small></a>
+    <a class="portal-tile" href="#mini-games"><span class="emoji">🧠</span><b>MEMORY MATCH</b><small>Match hidden symbols and build your score.</small></a>
+    <a class="portal-tile" href="#mini-games"><span class="emoji">🏆</span><b>CRICKET QUIZ</b><small>Answer cricket trivia questions for score points.</small></a>
+    <a class="portal-tile" href="#cricket-live"><span class="emoji">🏏</span><b>CRICKET CENTRE</b><small>Live score sources, fixtures and official broadcasters.</small></a>
+    <a class="portal-tile" href="#prediction"><span class="emoji">🎯</span><b>FREE PREDICTION</b><small>Pick a match winner without staking coins.</small></a>
+    <a class="portal-tile" href="#leaderboard"><span class="emoji">🥇</span><b>LEADERBOARD</b><small>See local demo player scores on this device.</small></a>
+  </div>
+</section>
+<div class="notice">ORIGINAL DEMO GAMES • NON-REDEEMABLE SCORE POINTS • NO CASH VALUE</div>
 <section class="panel" id="cricket-live" aria-label="Live Cricket">
   <h2>🏏 LIVE CRICKET</h2>
   <p class="sub">Live scores, fixtures and official viewing options. Match availability depends on broadcast rights in your region.</p>
@@ -91,6 +126,31 @@ h2{text-align:center;color:#ffda70;margin:7px 0 12px;font-size:25px}
 </section>
 
 
+<section class="panel" id="mini-games">
+  <h2>🧩 FREE ARCADE ZONE</h2>
+  <p class="sub">Sign in first, then play. Successful rounds add entertainment score points only; they never change coin balances.</p>
+  <div class="game-box">
+    <div class="row"><b style="color:#ffdc76">MEMORY MATCH</b><span class="pill">4 × 4 CHALLENGE</span></div>
+    <p class="sub">Find all matching symbol pairs in as few moves as possible.</p>
+    <div class="portal-statline"><div class="mini-stat">MOVES<strong id="memoryMoves">0</strong></div><div class="mini-stat">PAIRS<strong id="memoryPairs">0/8</strong></div><div class="mini-stat">BEST<strong id="memoryBest">—</strong></div></div>
+    <div class="memory-grid" id="memoryGrid" style="margin-top:10px"></div>
+    <div class="row" style="margin-top:9px"><button class="dark" id="memoryReset">NEW ROUND</button><span class="sub" id="memoryMessage">Press NEW ROUND to begin.</span></div>
+  </div>
+  <div class="game-box">
+    <div class="row"><b style="color:#ffdc76">CRICKET QUIZ</b><span class="pill">FREE TRIVIA</span></div>
+    <p id="quizQuestion" style="font-weight:800;line-height:1.45">Which country won the ICC Men's Cricket World Cup in 2023?</p>
+    <div class="quiz-options" id="quizOptions">
+      <button class="dark" data-answer="India">India</button><button class="dark" data-answer="Australia">Australia</button><button class="dark" data-answer="England">England</button><button class="dark" data-answer="New Zealand">New Zealand</button>
+    </div>
+    <p class="sub" id="quizMessage">Choose an answer to earn score points.</p>
+    <button class="dark" id="nextQuiz" style="width:100%;margin-top:6px">NEXT QUESTION</button>
+  </div>
+</section>
+<section class="panel" id="leaderboard">
+  <h2>🏆 DEMO LEADERBOARD</h2><p class="sub">Scores are stored only in this browser and are not transferable or redeemable.</p>
+  <div id="leaderRows" class="history">Log in and play to appear here.</div>
+  <button class="dark" id="refreshLeaders" style="width:100%;margin-top:8px">REFRESH LEADERBOARD</button>
+</section>
 <section id="profile" class="panel">
 <h2>ACE ROYALE</h2><p class="sub">Create an account or sign in. Virtual coins only.</p>
 <input id="name" maxlength="20" autocomplete="username" placeholder="Username">
@@ -107,11 +167,11 @@ h2{text-align:center;color:#ffda70;margin:7px 0 12px;font-size:25px}
 <div class="panel">
 <div class="row"><h2 style="margin:0">ADMIN PANEL</h2><button class="dark" id="adminLogout">LOG OUT</button></div>
 <p class="sub">Manage demo accounts and virtual-coin requests.</p>
-<div class="stats"><div class="stat">USERS<b id="userCount">0</b></div><div class="stat">PENDING<b id="pendingCount">0</b></div><div class="stat">COINS ISSUED<b id="issuedCount">0</b></div></div>
-<h3 style="color:#ffda70">Give virtual coins</h3>
+<div class="stats"><div class="stat">USERS<b id="userCount">0</b></div><div class="stat">PENDING<b id="pendingCount">0</b></div><div class="stat">POINTS ISSUED<b id="issuedCount">0</b></div></div>
+<h3 style="color:#ffda70">Give free demo points</h3>
 <input id="grantUser" placeholder="Exact username">
 <input id="grantAmount" type="number" min="1" max="1000000" placeholder="Coin amount">
-<button id="grantButton" style="width:100%">ADD COINS TO USER</button><div id="adminMessage" class="message"></div>
+<button id="grantButton" style="width:100%">ADD DEMO POINTS TO USER</button><div id="adminMessage" class="message"></div>
 </div>
 <div class="panel"><h3 style="color:#ffda70">Coin return requests</h3><div id="requestList" class="history">No requests yet.</div></div>
 <div class="panel"><h3 style="color:#ffda70">Registered users</h3><div id="usersList" class="history">No users yet.</div></div>
@@ -120,34 +180,34 @@ h2{text-align:center;color:#ffda70;margin:7px 0 12px;font-size:25px}
 <div class="panel">
 <div class="row"><b id="player">Player</b><div><span class="pill">VIRTUAL DEMO</span> <button class="dark" id="userLogout" style="padding:7px 9px;font-size:11px">LOG OUT</button></div></div>
 <div class="stats">
-<div class="stat">BALANCE<b id="balance">1,000</b>coins</div>
-<div class="stat">BET / SPIN<b id="bet">20</b>coins</div>
+<div class="stat">DEMO COINS<b id="balance">1,000</b>points</div>
+<div class="stat">SCORE LEVEL<b id="bet">20</b>points</div>
 <div class="stat">FREE GAMES<b id="free">0</b>remaining</div>
 </div>
-<div class="row"><button class="dark" id="minus">− BET</button><span class="sub">5 REELS · 4 ROWS · 1,024 WAYS</span><button class="dark" id="plus">+ BET</button></div>
+<div class="row"><span class="sub">FREE SPINS · NO COINS USED · SCORE ONLY</span><span hidden><button id="minus"></button><button id="plus"></button></span></div>
 </div>
 <div class="panel">
 <div class="row"><b>VIRTUAL COIN WALLET</b><span class="pill">ADMIN CONTROLLED</span></div>
-<p class="sub">Request virtual coins from the admin, or request to return coins to the admin. No cash value.</p>
+<p class="sub">Ask the admin for free demo points if enabled. Points have no cash value and cannot be redeemed.</p>
 <input id="coinRequestAmount" type="number" min="1" max="1000000" placeholder="Coin amount">
-<div class="controls" style="grid-template-columns:1fr 1fr"><button id="askCoins">REQUEST COINS</button><button class="dark" id="returnCoins">RETURN COINS</button></div>
+<div class="controls" style="grid-template-columns:1fr"><button id="askCoins">REQUEST DEMO POINTS</button></div>
 <div id="walletMessage" class="message"></div><div id="myRequests" class="history">No requests yet.</div>
 </div>
 <div class="panel">
-<div class="row"><span class="pill">GOLDEN CARD → JOKER WILD</span><span class="pill">3 SCATTERS → 10 FREE GAMES</span></div>
+<div class="row"><span class="pill">GOLDEN CARD → JOKER WILD</span><span class="pill">3 SCATTERS → 10 FREE ROUNDS</span></div>
 <h2>ACE ROYALE</h2>
 <div class="row"><span class="pill" id="mult">COMBO ×1</span><span class="pill" id="round">MAIN GAME</span></div>
 <div class="boardframe"><div class="board" id="board"></div></div>
-<div class="message" id="message">Press SPIN to start.</div>
+<div class="message" id="message">Press SPIN for a free round.</div>
 <div class="controls"><button class="dark" id="auto">AUTO OFF</button><button id="spin">SPIN</button><button class="dark" id="stop">STOP</button></div>
-<p class="sub">Wins match from the left across adjacent reels. Winning symbols clear and new cards fall into place.</p>
+<p class="sub">Free-play scoring only. No coins are deducted or awarded; score points have no cash value.</p>
 </div>
 <div class="panel">
 <div class="row"><b>ROUND HISTORY</b><button class="dark" id="reset">RESET DEMO</button></div>
 <div class="history" id="history">No rounds played yet.</div>
 </div>
 </section>
-<div class="footer">Independent virtual-coin prototype. Not JILI Super Ace. No deposits, cash withdrawals, prizes or real-money value. Demo data is stored locally in this browser only.</div>
+<div class="footer">Independent original free-demo portal. No deposits, wagering, cash withdrawals, prizes or real-money value. Demo accounts and scores are stored locally in this browser only.</div>
 </main>
 <script>
 const $=id=>document.getElementById(id);
@@ -176,7 +236,7 @@ function currentMult(){let a=freeRoundActive?multFree:multMain;return a[Math.min
 function update(){
  if(nick)persistCoins();
  $('balance').textContent=coins.toLocaleString();$('bet').textContent=bet;$('free').textContent=free;
- $('spin').disabled=spinning||(free===0&&coins<bet);$('minus').disabled=spinning||bet<=10;$('plus').disabled=spinning||bet>=100;
+ $('spin').disabled=spinning;$('minus').disabled=true;$('plus').disabled=true;
  $('auto').textContent=auto?'AUTO ON':'AUTO OFF';
 }
 function log(t){history.unshift(new Date().toLocaleTimeString()+' · '+t);history=history.slice(0,20);$('history').innerHTML=history.map(x=>'<div>'+x.replaceAll('&','&amp;').replaceAll('<','&lt;')+'</div>').join('')}
@@ -213,8 +273,8 @@ function cascade(winning){
 async function play(){
  if(spinning)return;
  const freeRound=free>0;freeRoundActive=freeRound;
- if(!freeRound&&coins<bet)return;
- spinning=true;combo=0;if(freeRound)free--;else coins-=bet;update();$('message').textContent=freeRound?'FREE GAME SPIN…':'Spinning reels…';
+ 
+ spinning=true;combo=0;if(freeRound)free--;update();$('message').textContent=freeRound?'FREE GAME SPIN…':'Spinning reels…';
  grid=fresh();draw();
  // staggered reel reveal
  for(let c=0;c<5;c++){await wait(100);for(let r=0;r<4;r++)grid[r][c]=choose(c);draw()}
@@ -224,7 +284,7 @@ async function play(){
  while(cascades<8){
   const result=getWays();if(!result.any)break;
   cascades++;draw(result.winning);await wait(550);
-  roundWin+=result.total;coins+=result.total;
+  roundWin+=result.total;
   $('message').textContent='WIN '+result.total+' · COMBO ×'+currentMult();
   // Convert any golden cards among winning positions to wilds before the cascade fill.
   for(const key of result.winning){let [r,c]=key.split(',').map(Number);if(grid[r][c].type==='gold')grid[r][c]={id:'W',s:'🃏',type:'wild',weight:0,pay:0}}
@@ -232,10 +292,10 @@ async function play(){
  }
  if(added)$('message').textContent+=(roundWin?' · ':'')+'SCATTER BONUS: +10 FREE GAMES';
  if(!roundWin&&!added)$('message').textContent='No win this spin — try another demo round.';
- if(roundWin)$('message').textContent='🎉 TOTAL WIN +'+roundWin+' COINS'+(added?' · +10 FREE GAMES':'');
- log((freeRound?'Free game':'Paid spin')+' · Win '+roundWin+' · Scatters '+scatters+' · Cascades '+cascades);
+ if(roundWin){$('message').textContent='🎉 SCORE +'+roundWin+' POINTS'+(added?' · +10 FREE GAMES':'');addScore(roundWin)}
+ log((freeRound?'Bonus free round':'Free round')+' · Win '+roundWin+' · Scatters '+scatters+' · Cascades '+cascades);
  spinning=false;freeRoundActive=false;update();
- if(auto&&!stopAuto&&(free>0||coins>=bet)){await wait(450);play()}else{auto=false;update()}
+ if(auto&&!stopAuto){await wait(450);play()}else{auto=false;update()}
 }
 const DB='l777-users-v6',REQ='l777-requests-v6',ADMIN='l777-admin-v6';
 function users(){try{return JSON.parse(localStorage.getItem(DB)||'{}')}catch(e){return {}}}
@@ -253,8 +313,8 @@ function showAdmin(){$('profile').hidden=true;$('game').hidden=true;$('adminPane
 $('adminLogout').onclick=()=>{$('adminPanel').hidden=true;$('profile').hidden=false};
 $('userLogout').onclick=()=>{if(spinning)return;auto=false;persistCoins();$('game').hidden=true;$('profile').hidden=false;$('password').value='';authMsg('You have logged out.')};
 function renderMyRequests(){let mine=requests().filter(r=>r.user===nick);$('myRequests').innerHTML=mine.length?mine.slice().reverse().map(r=>'<div>'+r.kind+' · '+r.amount.toLocaleString()+' coins · '+r.status+'</div>').join(''):'No requests yet.'}
-function submitRequest(kind){let amount=Number($('coinRequestAmount').value);if(!Number.isSafeInteger(amount)||amount<1||amount>1000000){$('walletMessage').textContent='Enter a valid amount.';return}if(kind==='RETURN'&&amount>coins){$('walletMessage').textContent='Not enough coins in your balance.';return}let a=requests();a.push({id:Date.now()+'-'+Math.random().toString(36).slice(2,7),user:nick,kind,amount,status:'PENDING',created:new Date().toLocaleString()});saveRequests(a);$('coinRequestAmount').value='';$('walletMessage').textContent='Request sent to admin.';renderMyRequests()}
-$('askCoins').onclick=()=>submitRequest('COIN');$('returnCoins').onclick=()=>submitRequest('RETURN');
+function submitRequest(kind){let amount=Number($('coinRequestAmount').value);if(!Number.isSafeInteger(amount)||amount<1||amount>1000000){$('walletMessage').textContent='Enter a valid amount.';return}let a=requests();a.push({id:Date.now()+'-'+Math.random().toString(36).slice(2,7),user:nick,kind,amount,status:'PENDING',created:new Date().toLocaleString()});saveRequests(a);$('coinRequestAmount').value='';$('walletMessage').textContent='Request sent to admin.';renderMyRequests()}
+$('askCoins').onclick=()=>submitRequest('COIN');
 $('grantButton').onclick=()=>{let n=$('grantUser').value.trim().toLowerCase(),amount=Number($('grantAmount').value),all=users();if(!all[n]){$('adminMessage').textContent='User not found.';return}if(!Number.isSafeInteger(amount)||amount<1||amount>1000000){$('adminMessage').textContent='Enter a valid coin amount.';return}all[n].coins+=amount;saveUsers(all);$('adminMessage').textContent='Added '+amount.toLocaleString()+' virtual coins to '+all[n].username+'.';renderAdmin()};
 function decideRequest(id,approve){let a=requests(),r=a.find(x=>x.id===id);if(!r||r.status!=='PENDING')return;if(approve){let all=users(),u=all[r.user];if(!u){r.status='REJECTED — USER MISSING'}else if(r.kind==='COIN'){u.coins+=r.amount;r.status='APPROVED';saveUsers(all)}else if(u.coins<r.amount){r.status='REJECTED — INSUFFICIENT BALANCE'}else{u.coins-=r.amount;r.status='APPROVED';saveUsers(all)}}else r.status='REJECTED';saveRequests(a);renderAdmin()}
 function renderAdmin(){let all=users(),a=requests(),pending=a.filter(r=>r.status==='PENDING').length,issued=Object.values(all).reduce((n,u)=>n+u.coins,0);$('userCount').textContent=Object.keys(all).length;$('pendingCount').textContent=pending;$('issuedCount').textContent=issued.toLocaleString();$('requestList').innerHTML=a.length?a.slice().reverse().map(r=>'<div style="padding:7px 0;border-bottom:1px solid #ffffff22"><b>'+r.user+'</b> · '+r.kind+' · '+r.amount.toLocaleString()+' coins<br>'+r.status+' · '+r.created+(r.status==='PENDING'?' <button data-approve="'+r.id+'" style="padding:6px 8px;font-size:11px">APPROVE</button> <button class="dark" data-reject="'+r.id+'" style="padding:6px 8px;font-size:11px">REJECT</button>':'')+'</div>').join(''):'No requests yet.';$('usersList').innerHTML=Object.values(all).map(u=>'<div>'+u.username+' · '+u.coins.toLocaleString()+' coins</div>').join('')||'No users yet.';$('requestList').querySelectorAll('[data-approve]').forEach(b=>b.onclick=()=>decideRequest(b.dataset.approve,true));$('requestList').querySelectorAll('[data-reject]').forEach(b=>b.onclick=()=>decideRequest(b.dataset.reject,false))}
@@ -287,5 +347,31 @@ $('submitPick').onclick=()=>{
 };
 $('settleOne').onclick=()=>{$('settleMessage').textContent='Result settlement is disabled here. Admin result verification is required.'};
 $('settleTwo').onclick=()=>{$('settleMessage').textContent='Result settlement is disabled here. Admin result verification is required.'};
+
+
+// Arcade score system: separate from demo coin balances.
+function scoreKey(){return 'l777-portal-score-v1-'+(nick||'guest').toLowerCase()}
+function getScore(){try{return Number(localStorage.getItem(scoreKey())||0)}catch(e){return 0}}
+function addScore(n){if(!nick){alert('Please create an account or log in first.');return}let v=getScore()+n;localStorage.setItem(scoreKey(),String(v));let all=users(),u=all[nick.toLowerCase()];if(u){u.points=v;saveUsers(all)}renderLeaders()}
+const memorySymbols=['♠','♥','♦','♣','★','☀','☂','✿'];let memoryDeck=[],memoryOpen=[],memoryDone=new Set(),memoryMoveCount=0,memoryLock=false;
+function startMemory(){memoryDeck=[...memorySymbols,...memorySymbols].sort(()=>Math.random()-.5);memoryOpen=[];memoryDone=new Set();memoryMoveCount=0;memoryLock=false;$('memoryMoves').textContent='0';$('memoryPairs').textContent='0/8';$('memoryMessage').textContent='Find all 8 pairs.';renderMemory()}
+function renderMemory(){let g=$('memoryGrid');g.innerHTML='';memoryDeck.forEach((sym,i)=>{let b=document.createElement('button');b.className='memory-card dark';b.textContent=(memoryDone.has(i)||memoryOpen.includes(i))?sym:'?';if(memoryDone.has(i))b.classList.add('matched');else if(memoryOpen.includes(i))b.classList.add('revealed');b.disabled=memoryDone.has(i)||memoryOpen.includes(i)||memoryLock;b.onclick=()=>flipMemory(i);g.appendChild(b)})}
+function flipMemory(i){if(!nick){$('memoryMessage').textContent='Please log in before playing.';return}if(memoryLock||memoryDone.has(i)||memoryOpen.includes(i))return;memoryOpen.push(i);renderMemory();if(memoryOpen.length===2){memoryMoveCount++;$('memoryMoves').textContent=memoryMoveCount;let [a,b]=memoryOpen;if(memoryDeck[a]===memoryDeck[b]){memoryDone.add(a);memoryDone.add(b);memoryOpen=[];$('memoryPairs').textContent=(memoryDone.size/2)+'/8';renderMemory();if(memoryDone.size===16){let pts=Math.max(5,50-memoryMoveCount);$('memoryBest').textContent=memoryMoveCount;$('memoryMessage').textContent='Completed! +'+pts+' score points.';addScore(pts)}}else{memoryLock=true;setTimeout(()=>{memoryOpen=[];memoryLock=false;renderMemory()},650)}}}
+$('memoryReset').onclick=startMemory;
+const quizBank=[
+ {q:"Which country won the ICC Men's Cricket World Cup in 2023?",o:['India','Australia','England','New Zealand'],a:'Australia'},
+ {q:'How many legal balls are there in a standard over?',o:['4','5','6','8'],a:'6'},
+ {q:'What does LBW stand for?',o:['Leg Before Wicket','Long Ball Wide','Last Batter Wins','Leg By Wide'],a:'Leg Before Wicket'},
+ {q:'Which format is usually played over 20 overs per side?',o:['Test','ODI','T20','The Hundred'],a:'T20'}
+];let quizIndex=0,quizAnswered=false;
+function showQuiz(){let q=quizBank[quizIndex%quizBank.length];$('quizQuestion').textContent=q.q;$('quizOptions').innerHTML='';q.o.forEach(a=>{let b=document.createElement('button');b.className='dark';b.textContent=a;b.onclick=()=>answerQuiz(a);$('quizOptions').appendChild(b)});$('quizMessage').textContent='Choose an answer. Correct answers earn 5 points.';quizAnswered=false}
+function answerQuiz(a){if(!nick){$('quizMessage').textContent='Please log in before playing.';return}if(quizAnswered)return;quizAnswered=true;let q=quizBank[quizIndex%quizBank.length];if(a===q.a){$('quizMessage').textContent='Correct! +5 score points.';addScore(5)}else $('quizMessage').textContent='Not quite. Correct answer: '+q.a;}
+$('nextQuiz').onclick=()=>{quizIndex++;showQuiz()};
+function renderLeaders(){let all=users(),rows=Object.values(all).map(u=>({name:u.username,score:Number(u.points)||Number(localStorage.getItem('l777-portal-score-v1-'+u.username.toLowerCase())||0)})).sort((a,b)=>b.score-a.score).slice(0,10);$('leaderRows').innerHTML=rows.length?rows.map((r,i)=>'<div class="leader-row"><span>'+(i+1)+'. '+r.name+'</span><b>'+r.score.toLocaleString()+' pts</b></div>').join(''):'No players yet. Log in and play a free game.'}
+$('refreshLeaders').onclick=renderLeaders;
+// Refresh player points and leaderboard after login; keep all local demo account data intact.
+const oldEnterGame=enterGame;
+enterGame=function(n){oldEnterGame(n);$('portal-home').scrollIntoView({behavior:'smooth',block:'start'});renderLeaders()};
+startMemory();showQuiz();renderLeaders();
 
 </script></body></html>
