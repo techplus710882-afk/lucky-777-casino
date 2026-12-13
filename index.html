@@ -14,7 +14,7 @@ main{max-width:760px;margin:auto;padding:12px}.notice{text-align:center;color:#c
 .stat{background:#071811;border:1px solid #4c654b;border-radius:11px;padding:8px 4px;text-align:center;color:#d7dfd6;font-size:12px}
 .stat b{display:block;color:#ffdc75;font-size:21px}
 button{border:0;border-radius:11px;padding:12px 14px;font-weight:900;font-size:15px;cursor:pointer;background:linear-gradient(110deg,#d28b20,#ffe17a);color:#201707}
-button.dark{background:#293d33;border:1px solid #58695b;color:#fff}a.cricket-link{display:block;text-decoration:none;text-align:center;border:1px solid #8a6d2c;border-radius:11px;padding:12px 10px;margin:8px 0;color:#ffe28b;background:#071811;font-weight:850}a.cricket-link:focus,a.cricket-link:hover{background:#1b4933}button:disabled{opacity:.42;cursor:not-allowed}
+button.dark{background:#293d33;border:1px solid #58695b;color:#fff}button:disabled{opacity:.42;cursor:not-allowed}
 .pill{border:1px solid #9c813a;color:#ffe28b;border-radius:30px;padding:6px 9px;font-size:11px}
 h2{text-align:center;color:#ffda70;margin:7px 0 12px;font-size:25px}
 .sub{text-align:center;color:var(--muted);font-size:12px;line-height:1.45}
@@ -32,25 +32,64 @@ h2{text-align:center;color:#ffda70;margin:7px 0 12px;font-size:25px}
 .footer{text-align:center;color:#92a99a;font-size:11px;padding:18px 0 30px}
 [hidden]{display:none!important}
 @media(max-width:360px){.panel{padding:9px}.board{gap:3px;padding:3px}.reelcell{height:58px}.stats{gap:4px}}
+
+.cricket-link{display:inline-block;text-decoration:none;text-align:center;background:linear-gradient(110deg,#d28b20,#ffe17a);color:#201707;border-radius:11px;padding:11px 13px;margin:4px;font-weight:900;font-size:13px}
+.cricket-link:focus{outline:3px solid #fff;outline-offset:2px}
+#cricket-live h3{margin:18px 0 8px}
 </style></head>
 <body>
 <header>👑 LUCKY 777 · ACE ROYALE 👑</header>
 <main>
 <div class="notice">ORIGINAL CARD-SLOT DEMO • VIRTUAL COINS ONLY • NO CASH VALUE</div>
-<section id="live-cricket" class="panel">
-<h2>🏏 LIVE CRICKET</h2>
-<p class="sub">Live scores, fixtures and scorecards from established cricket services. Match availability and update timing depend on the provider.</p>
-<div class="row">
-<a class="cricket-link" style="flex:1" href="https://www.icc-cricket.com/matches" target="_blank" rel="noopener noreferrer">ICC MATCH CENTRE</a>
-<a class="cricket-link" style="flex:1" href="https://www.espncricinfo.com/live-cricket-score" target="_blank" rel="noopener noreferrer">LIVE SCORECARD</a>
-</div>
-<h2 style="font-size:19px;margin-top:16px">📺 OFFICIAL LIVE VIDEO</h2>
-<p class="sub">For viewers in Bangladesh, use the rights-holder or licensed platform carrying the particular series. Some matches may require a subscription or may not be available online.</p>
-<a class="cricket-link" href="https://www.tsports.com/">T SPORTS — OFFICIAL WEBSITE</a>
-<a class="cricket-link" href="https://toffeelive.com/">TOFFEE — OFFICIAL STREAMING PLATFORM</a>
-<a class="cricket-link" href="https://www.icc.tv/">ICC.tv — OFFICIAL ICC STREAMING GUIDE</a>
-<p class="sub">Video links open the broadcaster's own service; this site does not rebroadcast or host copyrighted match footage.</p>
+<section class="panel" id="cricket-live" aria-label="Live Cricket">
+  <h2>🏏 LIVE CRICKET</h2>
+  <p class="sub">Live scores, fixtures and official viewing options. Match availability depends on broadcast rights in your region.</p>
+  <div class="row" style="justify-content:center;margin:12px 0">
+    <a href="https://www.espncricinfo.com/live-cricket-score" target="_blank" rel="noopener" class="cricket-link">📊 LIVE SCORE · ESPNcricinfo</a>
+    <a href="https://www.cricbuzz.com/cricket-match/live-scores" target="_blank" rel="noopener" class="cricket-link">🏏 LIVE SCORE · Cricbuzz</a>
+  </div>
+  <h3 style="color:#ffda70;text-align:center">Watch through official broadcasters</h3>
+  <div class="row" style="justify-content:center">
+    <a href="https://www.tsports.com/" target="_blank" rel="noopener" class="cricket-link">▶ T Sports</a>
+    <a href="https://toffeelive.com/" target="_blank" rel="noopener" class="cricket-link">▶ Toffee</a>
+    <a href="https://www.rabbitholebd.com/" target="_blank" rel="noopener" class="cricket-link">▶ Rabbithole</a>
+    <a href="https://www.icc-cricket.com/" target="_blank" rel="noopener" class="cricket-link">▶ ICC</a>
+  </div>
+  <p class="sub">Official streams may require a subscription and are available only for matches covered by each broadcaster. This site links to providers; it does not host or rebroadcast video.</p>
 </section>
+
+<section class="panel" id="prediction" aria-label="Cricket prediction game">
+  <h2>🏏 CRICKET PREDICTION</h2>
+  <p class="sub">Free prediction challenge. No coins are staked, deducted, transferred or redeemable. Correct picks earn non-transferable score points only.</p>
+  <div class="stats">
+    <div class="stat">YOUR POINTS<b id="predPoints">0</b></div>
+    <div class="stat">PICKS MADE<b id="predCount">0</b></div>
+    <div class="stat">STATUS<b id="predStatus" style="font-size:14px">OPEN</b></div>
+  </div>
+  <label for="matchTitle" class="sub" style="display:block;text-align:left">Match / fixture</label>
+  <input id="matchTitle" maxlength="70" placeholder="e.g. Bangladesh vs India">
+  <div class="row">
+    <div style="flex:1;min-width:130px"><label for="teamOne" class="sub">Team 1</label><input id="teamOne" maxlength="30" value="Bangladesh"></div>
+    <div style="flex:1;min-width:130px"><label for="teamTwo" class="sub">Team 2</label><input id="teamTwo" maxlength="30" value="India"></div>
+  </div>
+  <p class="sub" style="text-align:left">Who do you think will win?</p>
+  <div class="row">
+    <button type="button" class="dark" id="pickOne" style="flex:1">Bangladesh</button>
+    <button type="button" class="dark" id="pickTwo" style="flex:1">India</button>
+  </div>
+  <p class="sub" id="pickMessage">Choose a team to make your free prediction.</p>
+  <button type="button" id="submitPick" style="width:100%">SUBMIT FREE PREDICTION</button>
+  <div style="border-top:1px solid #58695b;margin-top:14px;padding-top:12px">
+    <h3 style="color:#ffda70;text-align:center">DEMO RESULT SETTLEMENT</h3>
+    <p class="sub">For testing only: choose the confirmed winner to award 10 score points for a correct prediction. This does not change Virtual Coin balance.</p>
+    <div class="row">
+      <button type="button" class="dark" id="settleOne" style="flex:1">Team 1 won</button>
+      <button type="button" class="dark" id="settleTwo" style="flex:1">Team 2 won</button>
+    </div>
+    <p class="sub" id="settleMessage">No result settled.</p>
+  </div>
+</section>
+
 <section id="profile" class="panel">
 <h2>ACE ROYALE</h2><p class="sub">Create a local player profile to enter the game.</p>
 <input id="name" maxlength="20" placeholder="Enter nickname">
@@ -174,11 +213,25 @@ async function play(){
 $('enter').onclick=()=>{
  let n=$('name').value.trim();if(!n)return;nick=n;
  try{let saved=JSON.parse(localStorage.getItem('l777-ace-v5-'+n.toLowerCase()));if(saved&&typeof saved.coins==='number')coins=saved.coins}catch(e){}
- $('player').textContent='PLAYER: '+nick;$('profile').hidden=true;$('game').hidden=false;grid=fresh();draw();update();
+ $('player').textContent='PLAYER: '+nick;$('profile').hidden=true;$('game').hidden=false;grid=fresh();draw();update();loadPred();
 };
 $('spin').onclick=play;$('minus').onclick=()=>{bet=Math.max(10,bet-10);update()};$('plus').onclick=()=>{bet=Math.min(100,bet+10);update()};
 $('auto').onclick=()=>{if(spinning){auto=!auto;stopAuto=!auto}else{auto=!auto;stopAuto=false;if(auto)play();}update()};
 $('stop').onclick=()=>{auto=false;stopAuto=true;update()};
 $('reset').onclick=()=>{if(spinning)return;coins=1000;bet=20;free=0;combo=0;history=[];$('history').textContent='No rounds played yet.';localStorage.setItem('l777-ace-v5-'+nick.toLowerCase(),JSON.stringify({coins}));grid=fresh();draw();update();$('message').textContent='Demo balance reset.'};
 window.addEventListener('beforeunload',()=>{if(nick)localStorage.setItem('l777-ace-v5-'+nick.toLowerCase(),JSON.stringify({coins}))});
+
+// Free cricket prediction challenge: points only, never Virtual Coins.
+let predictionChoice='', predictionPoints=0, predictionCount=0, predictionLocked=false;
+function predKey(){return 'l777-pred-'+(nick||'guest').toLowerCase()}
+function loadPred(){try{const d=JSON.parse(localStorage.getItem(predKey())||'{}');predictionPoints=Number(d.points)||0;predictionCount=Number(d.count)||0;}catch(e){predictionPoints=0;predictionCount=0}renderPred()}
+function savePred(){localStorage.setItem(predKey(),JSON.stringify({points:predictionPoints,count:predictionCount}));renderPred()}
+function renderPred(){ $('predPoints').textContent=predictionPoints; $('predCount').textContent=predictionCount; $('predStatus').textContent=predictionLocked?'LOCKED':'OPEN'; $('pickOne').textContent=$('teamOne').value.trim()||'Team 1'; $('pickTwo').textContent=$('teamTwo').value.trim()||'Team 2'; }
+$('teamOne').addEventListener('input',renderPred);$('teamTwo').addEventListener('input',renderPred);
+$('pickOne').onclick=()=>{predictionChoice='one';$('pickMessage').textContent='Selected: '+$('teamOne').value};
+$('pickTwo').onclick=()=>{predictionChoice='two';$('pickMessage').textContent='Selected: '+$('teamTwo').value};
+$('submitPick').onclick=()=>{if(!nick){$('pickMessage').textContent='Create your demo profile first.';return}if(!$('matchTitle').value.trim()){ $('pickMessage').textContent='Enter the match name first.';return}if(!predictionChoice){$('pickMessage').textContent='Choose a team first.';return}if(predictionLocked){$('pickMessage').textContent='A prediction is already awaiting settlement in this browser.';return}predictionLocked=true;predictionCount++;localStorage.setItem(predKey()+'-pending',JSON.stringify({match:$('matchTitle').value.trim(),one:$('teamOne').value.trim(),two:$('teamTwo').value.trim(),choice:predictionChoice}));savePred();$('pickMessage').textContent='Prediction saved on this device. No coins were used.'};
+function settlePred(winner){if(!nick){$('settleMessage').textContent='Create your demo profile first.';return}let d;try{d=JSON.parse(localStorage.getItem(predKey()+'-pending')||'null')}catch(e){}if(!d){$('settleMessage').textContent='No pending prediction found on this device.';return}if(d.choice===winner){predictionPoints+=10;$('settleMessage').textContent='Correct prediction: +10 score points.'}else{$('settleMessage').textContent='Prediction not correct. No points awarded.'}localStorage.removeItem(predKey()+'-pending');predictionLocked=false;savePred()}
+$('settleOne').onclick=()=>settlePred('one');$('settleTwo').onclick=()=>settlePred('two');
+
 </script></body></html>
